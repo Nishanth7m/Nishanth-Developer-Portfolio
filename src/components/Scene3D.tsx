@@ -1,7 +1,6 @@
 
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Float, Text3D, Center } from "@react-three/drei";
-import { motion } from "framer-motion-3d";
+import { OrbitControls, Float } from "@react-three/drei";
 
 const FloatingGeometry = () => {
   return (
