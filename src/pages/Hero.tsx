@@ -7,6 +7,13 @@ import Scene3D from "@/components/Scene3D";
 import { Link } from "react-router-dom";
 
 const Hero = () => {
+  const scrollToNext = () => {
+    window.scrollTo({
+      top: window.innerHeight,
+      behavior: 'smooth'
+    });
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -95,7 +102,8 @@ const Hero = () => {
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
-          className="text-gray-400 cursor-pointer"
+          className="text-gray-400 cursor-pointer hover:text-white transition-colors"
+          onClick={scrollToNext}
         >
           <ArrowDown size={24} />
         </motion.div>
