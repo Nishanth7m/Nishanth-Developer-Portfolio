@@ -4,13 +4,26 @@ import { ArrowDown, Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GradientBlobs from "@/components/GradientBlobs";
 import Scene3D from "@/components/Scene3D";
-import { Link } from "react-router-dom";
 
 const Hero = () => {
   const scrollToNext = () => {
     const aboutSection = document.getElementById('about');
     if (aboutSection) {
       aboutSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToProjects = () => {
+    const projectsSection = document.getElementById('projects');
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -54,12 +67,14 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
           >
-            <Link to="/projects">
-              <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300">
-                View My Work
-                <ArrowDown className="ml-2 h-4 w-4" />
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white border-0 shadow-lg hover:shadow-xl transition-all duration-300"
+              onClick={scrollToProjects}
+            >
+              View My Work
+              <ArrowDown className="ml-2 h-4 w-4" />
+            </Button>
             
             <Button
               size="lg"
@@ -70,16 +85,15 @@ const Hero = () => {
               Download Resume
             </Button>
             
-            <Link to="/contact">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-slate-900 transition-all duration-300"
-              >
-                <Mail className="mr-2 h-4 w-4" />
-                Let's Connect
-              </Button>
-            </Link>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-2 border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-slate-900 transition-all duration-300"
+              onClick={scrollToContact}
+            >
+              <Mail className="mr-2 h-4 w-4" />
+              Let's Connect
+            </Button>
           </motion.div>
         </div>
         
