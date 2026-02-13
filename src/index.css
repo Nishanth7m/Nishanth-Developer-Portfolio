@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -122,3 +121,32 @@ All colors MUST be HSL.
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
 }
+
+/* START: Paste the new code here */
+.card-glow-effect {
+  position: relative;
+  z-index: 1;
+}
+
+.card-glow-effect::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    350px circle at var(--x) var(--y),
+    rgba(168, 85, 247, 0.25), /* A purple glow to match your theme */
+    transparent 80%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: -1;
+}
+
+.card-glow-effect:hover::before {
+  opacity: 1;
+}
+/* END: New code */

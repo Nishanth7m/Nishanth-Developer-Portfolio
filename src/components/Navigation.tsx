@@ -1,3 +1,4 @@
+// In ./components/Navigation.tsx
 
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -6,9 +7,11 @@ import { Menu, X } from "lucide-react";
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  // 1. Add "Education" to the navItems array
   const navItems = [
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
+    { id: "education", label: "Education" },
     { id: "projects", label: "Projects" },
     { id: "skills", label: "Skills" },
     { id: "contact", label: "Contact" },
@@ -17,7 +20,7 @@ const Navigation = () => {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
     setIsOpen(false);
   };
@@ -26,13 +29,24 @@ const Navigation = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
+          
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent cursor-pointer"
-            onClick={() => scrollToSection('hero')}
+            className="cursor-pointer"
+            onClick={() => scrollToSection("hero")}
           >
-            Portfolio
+            <div className="flex items-center gap-3">
+              {/* CHANGE: Updated the image source to your filename */}
+              <img
+                className="h-9 w-auto"
+                src="/Nishanth7.png"
+                alt="Nishanth Logo"
+              />
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                Nishanth Portfolio
+              </span>
+            </div>
           </motion.div>
 
           {/* Desktop Navigation */}

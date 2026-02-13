@@ -1,3 +1,4 @@
+// In src/App.tsx
 
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -7,9 +8,11 @@ import Navigation from "./components/Navigation";
 import ParticleBackground from "./components/ParticleBackground";
 import Hero from "./pages/Hero";
 import About from "./pages/About";
+import Education from "./components/Education"; // 1. Import the Education component
 import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
+import Footer from "./components/Footer";
 
 const queryClient = new QueryClient();
 
@@ -22,12 +25,16 @@ const App = () => (
         <ParticleBackground />
         <Navigation />
         
-        {/* Single page layout with all sections */}
+        {/* Your page sections */}
         <div id="hero">
           <Hero />
         </div>
         <div id="about">
           <About />
+        </div>
+        {/* 2. Add the Education component here */}
+        <div id="education">
+          <Education />
         </div>
         <div id="projects">
           <Projects />
@@ -38,6 +45,8 @@ const App = () => (
         <div id="contact">
           <Contact />
         </div>
+        
+        <Footer />
       </div>
     </TooltipProvider>
   </QueryClientProvider>

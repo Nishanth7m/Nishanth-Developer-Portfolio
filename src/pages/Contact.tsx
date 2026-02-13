@@ -1,3 +1,4 @@
+// In ./pages/Contact.tsx
 
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,6 +8,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, Github, Linkedin } from "lucide-react";
 import GradientBlobs from "@/components/GradientBlobs";
 import { useState } from "react";
+import emailjs from "emailjs-com";
+// START: Import the toast notification function
+import { toast } from "sonner";
+// END: Import
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -14,13 +19,38 @@ const Contact = () => {
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false); // Added for button state
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
-    // Reset form
-    setFormData({ name: '', email: '', message: '' });
+    setIsSubmitting(true); // Disable button on submit
+
+    emailjs.send(
+      'service_v6jbu0t',   // Your EmailJS Service ID
+      'template_62tfcgd',  // Your EmailJS Template ID
+      {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+      },
+      'zEO8WX_WPhWKDSrek'   // Your EmailJS Public Key
+    ).then(
+      (result) => {
+        console.log("Email sent successfully!", result.text);
+        // START: Replaced alert with toast.success
+        toast.success("Message sent successfully!");
+        // END: Change
+        setFormData({ name: '', email: '', message: '' });
+      },
+      (error) => {
+        console.error("Failed to send message:", error.text);
+        // START: Replaced alert with toast.error
+        toast.error("Failed to send message. Please try again.");
+        // END: Change
+      }
+    ).finally(() => {
+        setIsSubmitting(false); // Re-enable button
+    });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -34,19 +64,19 @@ const Contact = () => {
     {
       name: "Email",
       icon: Mail,
-      url: "mailto:your.email@example.com",
+      url: "mailto:nishanthselvam9944@gmail.com",
       color: "from-red-400 to-red-600"
     },
     {
       name: "GitHub",
       icon: Github,
-      url: "https://github.com/yourusername",
+      url: "https://github.com/dashboard",
       color: "from-gray-400 to-gray-600"
     },
     {
       name: "LinkedIn",
       icon: Linkedin,
-      url: "https://linkedin.com/in/yourusername",
+      url: "https://www.linkedin.com/in/nishanthcoder",
       color: "from-blue-400 to-blue-600"
     },
   ];
@@ -59,7 +89,7 @@ const Contact = () => {
       className="min-h-screen pt-24 pb-12 relative"
     >
       <GradientBlobs />
-      
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ y: 30, opacity: 0 }}
@@ -87,68 +117,45 @@ const Contact = () => {
             <Card className="bg-slate-800/50 backdrop-blur-sm border-slate-700">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-white mb-6">Send me a message</h2>
-                
+
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.4 }}
+                  <Input
+                    name="name"
+                    placeholder="Your Name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="bg-slate-700/50 border-slate-600 text-white placeholder-gray-400 focus:border-blue-400"
+                    required
+                  />
+
+                  <Input
+                    name="email"
+                    type="email"
+                    placeholder="Your Email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="bg-slate-700/50 border-slate-600 text-white placeholder-gray-400 focus:border-blue-400"
+                    required
+                  />
+
+                  <Textarea
+                    name="message"
+                    placeholder="Your Message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={5}
+                    className="bg-slate-700/50 border-slate-600 text-white placeholder-gray-400 focus:border-blue-400 resize-none"
+                    required
+                  />
+
+                  <Button
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white"
+                    size="lg"
+                    disabled={isSubmitting} // Disable button while sending
                   >
-                    <Input
-                      name="name"
-                      placeholder="Your Name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="bg-slate-700/50 border-slate-600 text-white placeholder-gray-400 focus:border-blue-400"
-                      required
-                    />
-                  </motion.div>
-                  
-                  <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.5 }}
-                  >
-                    <Input
-                      name="email"
-                      type="email"
-                      placeholder="Your Email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="bg-slate-700/50 border-slate-600 text-white placeholder-gray-400 focus:border-blue-400"
-                      required
-                    />
-                  </motion.div>
-                  
-                  <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.6 }}
-                  >
-                    <Textarea
-                      name="message"
-                      placeholder="Your Message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      rows={5}
-                      className="bg-slate-700/50 border-slate-600 text-white placeholder-gray-400 focus:border-blue-400 resize-none"
-                      required
-                    />
-                  </motion.div>
-                  
-                  <motion.div
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.7 }}
-                  >
-                    <Button
-                      type="submit"
-                      className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white"
-                      size="lg"
-                    >
-                      Send Message
-                    </Button>
-                  </motion.div>
+                    {isSubmitting ? "Sending..." : "Send Message"}
+                  </Button>
                 </form>
               </CardContent>
             </Card>
@@ -164,11 +171,11 @@ const Contact = () => {
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-white mb-6">Get in Touch</h2>
                 <p className="text-gray-300 mb-8 leading-relaxed">
-                  I'm always excited to work on new projects and collaborate with amazing people. 
-                  Whether you have a specific project in mind or just want to chat about technology, 
+                  I'm always excited to work on new projects and collaborate with amazing people.
+                  Whether you have a specific project in mind or just want to chat about technology,
                   feel free to reach out!
                 </p>
-                
+
                 <div className="space-y-4">
                   {socialLinks.map((link, index) => (
                     <motion.a
@@ -187,7 +194,11 @@ const Contact = () => {
                       <div>
                         <div className="text-white font-medium">{link.name}</div>
                         <div className="text-gray-400 text-sm">
-                          {link.name === 'Email' ? 'your.email@example.com' : `@yourusername`}
+                          {link.name === 'Email'
+                            ? 'nishanthselvam9944@gmail.com'
+                            : link.name === 'GitHub'
+                              ? '@dashboard'
+                              : '@nishanthcoder'}
                         </div>
                       </div>
                     </motion.a>

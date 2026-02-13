@@ -5,10 +5,10 @@ import GradientBlobs from "@/components/GradientBlobs";
 
 const About = () => {
   const stats = [
-    { label: "Years Experience", value: "5+" },
-    { label: "Projects Completed", value: "50+" },
-    { label: "Technologies Mastered", value: "20+" },
-    { label: "Client Satisfaction", value: "100%" },
+    { label: "Years Experience", value: "1+" },
+    { label: "Projects Completed", value: "3+" },
+    { label: "Technologies Mastered", value: "5+" },
+    { label: "Client Satisfaction", value: "97%" },
   ];
 
   const facts = [
@@ -58,15 +58,15 @@ const About = () => {
                 <h2 className="text-2xl font-bold text-white mb-6">My Story</h2>
                 <div className="space-y-4 text-gray-300 leading-relaxed">
                   <p>
-                    Hello! I'm a passionate full-stack developer with over 5 years of experience 
-                    crafting digital solutions that make a difference. My journey began with a 
-                    curiosity about how websites work, which evolved into a deep love for creating 
-                    seamless user experiences.
+                    Hello! I'm a passionate and creative full-stack developer currently pursuing 
+                    my journey in building powerful and modern web applications. Alongside web 
+                    development, I’m also a skilled video editor and graphic designer with a 
+                    strong eye for aesthetics and storytelling.
                   </p>
                   <p>
-                    I specialize in modern web technologies, with expertise in React, Node.js, 
-                    and cloud platforms. I believe in writing clean, maintainable code and 
-                    staying up-to-date with the latest industry trends and best practices.
+                    That curiosity led me to explore web technologies like HTML, CSS, JavaScript, 
+                    and React, while also developing my skills in video production and design 
+                    tools.I love blending code with creativity to deliver engaging digital experiences. 
                   </p>
                   <p>
                     When I'm not coding, you'll find me exploring new technologies, contributing 

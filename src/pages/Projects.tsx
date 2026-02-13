@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,46 +7,53 @@ import GradientBlobs from "@/components/GradientBlobs";
 const Projects = () => {
   const projects = [
     {
-      title: "E-Commerce Platform",
-      description: "Full-stack e-commerce solution with React, Node.js, and PostgreSQL",
-      image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&q=80",
+      title: "Full-Stack Bug Tracking System",
+      description:
+        "Engineered a full-stack, real-time bug tracking application using React and Firebase, featuring role-based authentication and file storage.",
+      image:
+        "https://i.ibb.co/hRZ4jzYH/de7be444ec12ba707e5cc060f81e5673.jpg?auto=format&fit=crop&w=800&q=80",
+      tech: ["React.js", "Vite", "Tailwind CSS", "Firebase (Authentication, Firestore, Storage)"],
+      category: "Developer Tool",
+      link: "https://fullstack-bug-tracker.web.app/",
+    },
+    {
+      title: "LoveBugOnline Dating Playform",
+      description:
+        "Full-stack Finding the match by Swiping with React, Node.js, and PostgreSQL",
+      image:
+        "https://i.ibb.co/nqx7nmct/alexander-sinn-Kg-Lt-FCgf-C28-unsplash.jpg?auto=format&fit=crop&w=800&q=80",
       tech: ["React", "Node.js", "PostgreSQL", "Stripe"],
-      category: "Full-Stack"
+      category: "Full-Stack",
+      link: "https://wondrous-dodol-f11ece.netlify.app",
     },
     {
-      title: "AI-Powered Dashboard",
-      description: "Modern analytics dashboard with machine learning insights",
-      image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80",
-      tech: ["Next.js", "Python", "TensorFlow", "D3.js"],
-      category: "AI/ML"
+      title: "Movie Ticket Booking Platform",
+      description:
+        "Complete web application for selecting movies,seats,confirming bookings.",
+      image:
+        "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
+      tech: ["JavaScript", "Bootstrap", "Firebase", "Github"],
+      category: "Full-Stack",
+      link: "https://www.linkedin.com/posts/nishanthcoder_learnwithguvi-skillup-appdevelopment-activity-7256291359676866560-BBlX?utm_source=share&utm_medium=member_android&rcm=ACoAAEZE9O0BGcP8gxXox_pRUJrkjjYBu5ir37w",
     },
     {
-      title: "Mobile Banking App",
-      description: "Secure React Native banking application with biometric auth",
-      image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80",
-      tech: ["React Native", "Firebase", "Node.js", "MongoDB"],
-      category: "Mobile"
+      title: "3D Animated Video",
+      description:
+        "Animated a 3d Video for my college culturals using After Effects and Premier Pro.",
+      image:
+        "https://i.ibb.co/dJB7mz2g/sanjeev-nagaraj-u4bv-BOOp-ZB4-unsplash.jpg?auto=format&fit=crop&w=800&q=80",
+      tech: ["After Effects", "Premier Pro", "Davinci-Resolve"],
+      category: "Video Animations",
+      link: "https://drive.google.com/file/d/1FcN_1jkeI_A_SES_XcIdoS_jZPqNXort/view?usp=sharing",
     },
     {
-      title: "3D Portfolio Website",
-      description: "Interactive 3D portfolio built with Three.js and React",
-      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
-      tech: ["React", "Three.js", "Framer Motion", "WebGL"],
-      category: "Frontend"
-    },
-    {
-      title: "Blockchain DApp",
-      description: "Decentralized application on Ethereum with smart contracts",
-      image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80",
-      tech: ["Solidity", "Web3.js", "React", "MetaMask"],
-      category: "Blockchain"
-    },
-    {
-      title: "Real-time Chat App",
-      description: "Scalable chat application with WebSocket and Redis",
-      image: "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?auto=format&fit=crop&w=800&q=80",
-      tech: ["Socket.io", "Redis", "Express", "MongoDB"],
-      category: "Real-time"
+      title: "3D Logo Animation",
+      description: "Interactive 3D Animated Logo For my college culturals.",
+      image:
+        "https://i.ibb.co/wFryqhF1/rubaitul-azad-gq-B5-Vtp-Hz-D0-unsplash.jpg?auto=format&fit=crop&w=800&q=80",
+      tech: ["After Effects", "Premier Pro", "Illustrator"],
+      category: "3D Logo",
+      link: "https://drive.google.com/file/d/18Wl4VjfF-SIrqVKB9_4f2zsLezwleJ_d/view?usp=sharing",
     },
   ];
 
@@ -59,7 +65,7 @@ const Projects = () => {
       className="min-h-screen pt-24 pb-12 relative"
     >
       <GradientBlobs />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ y: 30, opacity: 0 }}
@@ -74,7 +80,8 @@ const Projects = () => {
             </span>
           </h1>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            A showcase of my latest work and creative solutions across various technologies
+            A showcase of my latest work and creative solutions across various
+            technologies
           </p>
         </motion.div>
 
@@ -102,7 +109,7 @@ const Projects = () => {
                     </span>
                   </div>
                 </div>
-                
+
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
                     {project.title}
@@ -110,7 +117,7 @@ const Projects = () => {
                   <p className="text-gray-300 mb-4 text-sm leading-relaxed">
                     {project.description}
                   </p>
-                  
+
                   <div className="flex flex-wrap gap-2 mb-4">
                     {project.tech.map((tech) => (
                       <span
@@ -121,22 +128,35 @@ const Projects = () => {
                       </span>
                     ))}
                   </div>
-                  
+
                   <div className="flex gap-2">
-                    <Button
-                      size="sm"
-                      className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white flex-1"
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1"
                     >
-                      <ArrowRight className="w-4 h-4 mr-1" />
-                      View
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="border-slate-600 text-gray-300 hover:bg-slate-700"
+                      <Button
+                        size="sm"
+                        className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white w-full"
+                      >
+                        <ArrowRight className="w-4 h-4 mr-1" />
+                        View
+                      </Button>
+                    </a>
+                    <a
+                      href="https://github.com/dashboard"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      <Github className="w-4 h-4" />
-                    </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="border-slate-600 text-gray-300 hover:bg-slate-700"
+                      >
+                        <Github className="w-4 h-4" />
+                      </Button>
+                    </a>
                   </div>
                 </CardContent>
               </Card>
